@@ -1,0 +1,15 @@
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+
+# Keep the result image for the README, but ignore random outputs
+*.csv

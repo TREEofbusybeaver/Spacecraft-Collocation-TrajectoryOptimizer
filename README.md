@@ -51,11 +51,6 @@ $$ J = \int_{0}^{t_f} u_{mag}^2 \, dt $$
 
 *(Note: The bounding of the magnitude constraint as $u_r^2 + u_t^2 \le u_{mag}^2$ creates a convex cone, circumventing the non-differentiable $C^2$ singularity of the square root operator at zero thrust).*
 
-## Architecture
-- `src/dynamics.py`: Isolated continuous-time physics models and CasADi symbolic mappings.
-- `src/optimizer.py`: RK4 integrator setup, constraint mapping, and IPOPT NLP formulation.
-- `notebooks/trajectory_plot.py`: Instantiation, boundary condition definitions, and Matplotlib rendering.
-
 ### 4. Pontryagin’s Minimum Principle (PMP)
 While we solve this directly via collocation, the indirect foundations rely on PMP. The Hamiltonian is defined as:
 $$ H(x, u, \lambda) = u_{mag}^2 + \lambda^T f(x, u) $$
@@ -64,6 +59,11 @@ Where $\lambda = [\lambda_r, \lambda_\theta, \lambda_{v_r}, \lambda_{v_t}, \lamb
 The optimal control $u^*$ minimizes the Hamiltonian at every instant:
 $$ u^* = \arg\min_{u \in \mathcal{U}} H(x, u, \lambda) $$
 Subject to the adjoint differential equations $\dot{\lambda} = -\frac{\partial H}{\partial x}$.
+
+## Architecture
+- `src/dynamics.py`: Isolated continuous-time physics models and CasADi symbolic mappings.
+- `src/optimizer.py`: RK4 integrator setup, constraint mapping, and IPOPT NLP formulation.
+- `notebooks/trajectory_plot.py`: Instantiation, boundary condition definitions, and Matplotlib rendering.
 
 ## Dependencies
 - `casadi`

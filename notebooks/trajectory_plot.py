@@ -85,8 +85,12 @@ def main():
     ax3.set_ylabel('Mass [MU]')
     ax3.grid(True, alpha=0.2)
 
-    plt.tight_layout()
-    plt.show()
+    root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+    image_path = os.path.join(root_dir, 'result_plot.png')
+    
+    # Save the figure BEFORE plt.show() so it doesn't save a blank image
+    plt.savefig(image_path, dpi=300, bbox_inches='tight', facecolor=fig.get_facecolor())
+    print(f"\n[DEBUG] Plot successfully saved to: {image_path}")
 
 if __name__ == "__main__":
     main()
